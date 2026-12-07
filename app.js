@@ -122,7 +122,7 @@ function section(L,d,month){
   d.readings.forEach((r,i)=>{
     rb+=`<div class="reading"><h3${k('r'+i+'h')}>${esc(E?r.h_en:r.h_mk)}</h3>`;
     rb+=`<p class="text"${k('r'+i+'t')}>${esc(E?r.en:r.mk)}</p>`;
-    rb+=det('commentary',u.commentary,`<p class="text"${k('r'+i+'c')}>${esc(E?r.com_en:r.com_mk)}</p>`);
+    rb+=det('commentary',u.commentary,`<p class="text com"${k('r'+i+'c')}>${esc(E?r.com_en:r.com_mk)}</p>`+((E?r.take_en:r.take_mk)?`<h4 class="takeh">${esc(E?'What this means for me today':'Што значи ова за мене денес')}</h4><p class="text take"${k('r'+i+'y')}><strong>${esc(E?r.take_en:r.take_mk)}</strong></p>`:''));
     rb+='</div>';
   });
   h+=det('readings',u.readings+(d.readings.length?` <span class="small">(${d.readings.length})</span>`:''),rb);
@@ -654,11 +654,11 @@ const TTS=(function(){
     if(sc==='all'){
       head(); saints();
       d.readings.forEach((r,i)=>{ add('r'+i+'h',heading(E?r.h_en:r.h_mk,E)); add('r'+i+'t',E?r.en:r.mk);
-        add('r'+i+'c',u.commentary+'. '+(E?r.com_en:r.com_mk)); });
+        add('r'+i+'c',u.commentary+'. '+(E?r.com_en:r.com_mk)); if(E?r.take_en:r.take_mk) add('r'+i+'y',(E?'What this means for me today. ':'Што значи ова за мене денес. ')+(E?r.take_en:r.take_mk)); });
       lives();
     } else if(sc==='saints'){ head(); saints(); lives() }
     else if(sc==='readings'){ head(); if(!d.readings.length) add('hd',u.noread); d.readings.forEach((r,i)=>{ add('r'+i+'h',heading(E?r.h_en:r.h_mk,E)); add('r'+i+'t',E?r.en:r.mk)}) }
-    else if(sc==='commentary'){ head(); if(!d.readings.length) add('hd',u.noread); d.readings.forEach((r,i)=>{ add('r'+i+'h',heading(E?r.h_en:r.h_mk,E)); add('r'+i+'c',u.commentary+'. '+(E?r.com_en:r.com_mk))}) }
+    else if(sc==='commentary'){ head(); if(!d.readings.length) add('hd',u.noread); d.readings.forEach((r,i)=>{ add('r'+i+'h',heading(E?r.h_en:r.h_mk,E)); add('r'+i+'c',u.commentary+'. '+(E?r.com_en:r.com_mk)); if(E?r.take_en:r.take_mk) add('r'+i+'y',(E?'What this means for me today. ':'Што значи ова за мене денес. ')+(E?r.take_en:r.take_mk))}) }
     return q;
   }
   function buildPrayers(d,sc,L){
